@@ -11,29 +11,39 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect } from '@react-navigation/native';
 
-export default function ProfileScreen() {
+export default function ProfileScreen({ navigation }) {
   const { width } = useWindowDimensions();
   const isWeb = width > 768;
   
   const [orders, setOrders] = useState([]);
 
   // 주문 통계 가져오기
-  useEffect(() => {
-    const fetchOrders = async () => {
-      try {
-        const response = await fetch('http://localhost:3001/api/orders');
-        if (response.ok) {
-          const data = await response.json();
-          setOrders(data);
-        }
-      } catch (error) {
-        console.error('주문 내역 가져오기 실패:', error);
+  const fetchOrders = async () => {
+    try {
+      const response = await fetch('http://localhost:3001/api/orders');
+      if (response.ok) {
+        const data = await response.json();
+        setOrders(data);
+        console.log('마이페이지 주문 업데이트:', data.length, '건');
       }
-    };
+    } catch (error) {
+      console.error('주문 내역 가져오기 실패:', error);
+    }
+  };
 
-    fetchOrders();
-  }, []);
+  // 화면이 포커스될 때마다 업데이트
+  useFocusEffect(
+    React.useCallback(() => {
+      fetchOrders();
+      
+      // 5초마다 자동 업데이트
+      const interval = setInterval(fetchOrders, 5000);
+      
+      return () => clearInterval(interval);
+    }, [])
+  );
 
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [userInfo, setUserInfo] = useState({
@@ -68,7 +78,7 @@ export default function ProfileScreen() {
       icon: 'receipt',
       title: '주문 내역',
       subtitle: `총 ${totalOrders}건`,
-      onPress: () => Alert.alert('알림', '주문 탭에서 확인하세요!'),
+      onPress: () => navigation.navigate('Orders'),
     },
     {
       id: 3,
