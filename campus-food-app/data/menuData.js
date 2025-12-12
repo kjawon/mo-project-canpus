@@ -1,0 +1,58 @@
+export const menuData = {
+  konaking: [
+    { id: 'k1', name: '아메리카노', price: 2500, category: '커피', options: ['ICE', 'HOT'] },
+    { id: 'k2', name: '카페라떼', price: 3000, category: '라떼', options: ['ICE', 'HOT'] },
+    { id: 'k3', name: '바닐라라떼', price: 3500, category: '라떼', options: ['ICE', 'HOT'] },
+    { id: 'k4', name: '초코라떼', price: 3500, category: '라떼', options: ['ICE', 'HOT'] },
+    { id: 'k5', name: '고구마라떼', price: 3800, category: '라떼', options: ['ICE', 'HOT'] },
+    { id: 'k6', name: '녹차라떼', price: 3500, category: '라떼', options: ['ICE', 'HOT'] },
+    { id: 'k7', name: '카페모카', price: 3800, category: '커피', options: ['ICE', 'HOT'] },
+    { id: 'k8', name: '카라멜마끼아또', price: 4000, category: '라떼', options: ['ICE', 'HOT'] },
+  ],
+  orange: [
+    { id: 'o1', name: '순두부찌개', price: 5000, category: '한식' },
+    { id: 'o2', name: '돈까스', price: 6000, category: '양식' },
+    { id: 'o3', name: '김치찌개', price: 5000, category: '한식' },
+    { id: 'o4', name: '참치김치찌개', price: 5500, category: '한식' },
+    { id: 'o5', name: '제육볶음', price: 6000, category: '한식' },
+    { id: 'o6', name: '비빔밥', price: 5500, category: '한식' },
+  ],
+  studentUnion: {
+    korean: [
+      { id: 's1', name: '불고기덮밥', price: 6000 },
+      { id: 's2', name: '김치찌개정식', price: 5500 },
+      { id: 's3', name: '된장찌개정식', price: 5500 },
+      { id: 's4', name: '제육덮밥', price: 6000 },
+      { id: 's5', name: '비빔밥', price: 6500 },
+      { id: 's6', name: '갈비탕', price: 7000 },
+    ],
+    western: [
+      { id: 's7', name: '크림파스타', price: 7000 },
+      { id: 's8', name: '토마토파스타', price: 7000 },
+      { id: 's9', name: '까르보나라', price: 7500 },
+      { id: 's10', name: '돈까스', price: 7000 },
+      { id: 's11', name: '함박스테이크', price: 7500 },
+      { id: 's12', name: '치킨까스', price: 7000 },
+    ],
+    pizza: [
+      { id: 's13', name: '페퍼로니 피자', price: 12000 },
+      { id: 's14', name: '콤비네이션 피자', price: 13000 },
+      { id: 's15', name: '불고기 피자', price: 13000 },
+      { id: 's16', name: '치즈 피자', price: 11000 },
+      { id: 's17', name: '포테이토 피자', price: 12000 },
+    ],
+  },
+  faculty: {
+    date: '2025년 12월 12일',
+    menu: [
+      { id: 'f1', name: '불고기', type: '메인' },
+      { id: 'f2', name: '생선구이', type: '메인' },
+      { id: 'f3', name: '된장찌개', type: '국/찌개' },
+      { id: 'f4', name: '미역국', type: '국/찌개' },
+      { id: 'f5', name: '김치', type: '반찬' },
+      { id: 'f6', name: '콩나물무침', type: '반찬' },
+      { id: 'f7', name: '시금치나물', type: '반찬' },
+      { id: 'f8', name: '과일', type: '후식' },
+    ],
+  },
+};
